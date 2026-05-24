@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OpenLink 管理后台</title>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
-    <script defer src="https://unpkg.com/alpinejs@3.13.3"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <script>document.addEventListener('alpine:init', () => { console.log('Alpine.js loaded'); });</script>
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body x-data="app()" x-init="init()">
@@ -360,6 +361,21 @@
                 </button>
             </div>
             <div class="extensions-grid">
+                <!-- 手机控制扩展 -->
+                <div class="extension-card">
+                    <div class="ext-icon" style="color: #10b981;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                            <line x1="12" y1="18" x2="12.01" y2="18"/>
+                        </svg>
+                    </div>
+                    <h4>📱 手机控制</h4>
+                    <p>远程控制Android/鸿蒙/iOS设备，自动化任务执行</p>
+                    <div class="ext-actions">
+                        <button class="btn btn-sm" onclick="window.open('extensions/phone-control/index.html', '_blank')">打开</button>
+                    </div>
+                </div>
+                
                 <template x-for="ext in extensions" :key="ext.name">
                     <div class="extension-card">
                         <div class="ext-icon">
